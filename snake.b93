@@ -1,0 +1,78 @@
+vXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+                                                                   
+> 99+:#v_$$v   initialize board (10x10 inside 80x25)
+           >v
+ v _@#`9:+1< <   (fill border with 'X' = 88)
+ >00v
+v0p<  <    <
+>:9`|
+v  <
+>:9\g88-!|
+v       <
+>:1+>:#v_1+ v
+    ^    p< 
+v            <
+>554**:"!"1+v   set up snake head at (5,5) = playfield(35,15)
+v           p<
+>554**:"!"1+v
+v           p<
+>9:#v_@      v
+    >         ^
+                                                                   
+v                             input & logic                        <
+>~:'w-!#v_'W-!#v_'a-!#v_'A-!#v_'s-!#v_'S-!#v_'d-!#v_'D-!#v_   
+        >   >   >   >   >   >   >   >                   
+v       1   2   3   4   5   6   7   8                     
+>00g1-00p v   up
+>00g1+00p v   down
+>10g1-10p v   left
+>10g1+10p v   right
+>         >                                                    
+                                                                   
+v                             validate move                        <
+>00g:0`!#v_9`!#v_10g:0`!#v_9`!#v_  
+         >     >     >     >     
+v"!REVO EMA">:#,_@   (GAME OVER)  
+                                                                   
+v                             check self-collision                 <
+>10g00g+554**+g:88-!#v_"@"-!#v_   
+                    >       >    
+v"!REVO EMA">:#,_@              
+                                                                   
+v                             move snake & grow if food           <
+>10g00g+554**+g:"*"-!#v_  
+                      >    
+v                      <
+>10g00g+554**+"@"p      v   place head
+v                       <
+>554**:"!"1+v           v   clear tail (simplified: no tail tracking!)
+v           p<          <
+                                                                   
+v                             spawn food (deterministic)          <
+>554**:"!"1+v
+v           <  
+>:55+*554**+g:" "-!#v_  
+                  >    
+v                   <
+>554**:"!"1+v
+v           <  
+>:"*"%1+55+*554**+v
+v               p<
+                                                                   
+v                             render board                        <
+>9>:#v_ v
+^  >1-^  
+v      
+>9:>:#v_ v
+^  >1-^  
+v      
+>554**:"!"1+v
+v           :g,.55+,
+v           1+
+>:9`!#v_ ^
+     >   
+v" SCORE:"$<
+>00g.10g.  v   (not real score, just coords for debug)
+>55+,      v
+>          >99+*55+*+v
+               @     
